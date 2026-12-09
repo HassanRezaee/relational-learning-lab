@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "dataset": {
+      "name": "synthetic relational panel",
+      "kind": "synthetic",
+      "task": "success conditional on participation"
+    },
+    "event_rows": 6006,
+    "actors": 128,
+    "items": 32,
+    "contexts": 8,
+    "event_sha256": "d7d6c60126d78a1cf90b80fbf37b0ee478aff6eec161d1b225144bdcf8caa3d7",
+    "config": {
+      "data_seed": 2026,
+      "actors": 128,
+      "periods": 60,
+      "items": 32,
+      "contexts": 8,
+      "lookback_days": 56,
+      "warmup_dates": 6,
+      "threads": 1,
+      "epochs": 8,
+      "hidden": 32,
+      "layers": 2,
+      "pretrain_epochs": 2,
+      "models": [
+        "logistic",
+        "xgboost",
+        "lightgbm",
+        "mlp",
+        "sage",
+        "attention",
+        "sage_masked"
+      ],
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "ablations": [
+        "sage_no_item",
+        "sage_no_context"
+      ],
+      "curve_models": [
+        "logistic",
+        "xgboost",
+        "sage",
+        "sage_masked"
+      ],
+      "fractions": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "curve_seeds": [
+        11
+      ],
+      "bootstrap_block_dates": 3,
+      "bootstrap_draws": 500
+    },
+    "split": {
+      "train": {
+        "dates": 32,
+        "first_day": 42,
+        "last_day": 259,
+        "labels": 3228,
+        "positive_rate": 0.48358115553855896
+      },
+      "val": {
+        "dates": 11,
+        "first_day": 266,
+        "last_day": 336,
+        "labels": 1099,
+        "positive_rate": 0.5332120060920715
+      },
+      "test": {
+        "dates": 11,
+        "first_day": 343,
+        "last_day": 413,
+        "labels": 1100,
+        "positive_rate": 0.5554545521736145
+      }
+    },
+    "unique_model_fits": 43,
+    "preprocessing_seconds": 0.7009316310000031,
+    "wall_seconds": 38.32895425800007,
+    "environment": {
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "device": "cpu",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "torch": "2.10.0+cpu",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.1.3",
+      "lightgbm": "4.6.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "primary": [
+    {
+      "model": "logistic",
+      "auroc_mean": 0.6539181133881566,
+      "auroc_std": 0.0,
+      "ap_mean": 0.6982254541424145,
+      "ap_std": 0.0,
+      "brier_mean": 0.23017798952849775,
+      "brier_std": 0.0,
+      "log_loss_mean": 0.651909970621049,
+      "log_loss_std": 0.0,
+      "ece_mean": 0.03176990938166358,
+      "ece_std": 0.0,
+      "train_seconds_mean": 0.005925291666699195,
+      "train_seconds_std": 0.0007978150096263046,
+      "infer_seconds_mean": 0.0003372830001353577,
+      "infer_seconds_std": 2.9358083240660583e-05
+    },
+    {
+      "model": "xgboost",
+      "auroc_mean": 0.598153373117477,
+      "auroc_std": 0.005578764660460169,
+      "ap_mean": 0.6402588378234622,
+      "ap_std": 0.006796236311600346,
+      "brier_mean": 0.24570475021998087,
+      "brier_std": 0.0013469460771963599,
+      "log_loss_mean": 0.6861970249609918,
+      "log_loss_std": 0.003059539234984572,
+      "ece_mean": 0.06693427229921023,
+      "ece_std": 0.010660927035452463,
+      "train_seconds_mean": 0.10105514799988669,
+      "train_seconds_std": 0.011654009922228908,
+      "infer_seconds_mean": 0.0022177733335411176,
+      "infer_seconds_std": 6.492511130435837e-05
+    },
+    {
+      "model": "lightgbm",
+      "auroc_mean": 0.6040819468570415,
+      "auroc_std": 0.0,
+      "ap_mean": 0.6434115243821432,
+      "ap_std": 0.0,
+      "brier_mean": 0.24564399218812494,
+      "brier_std": 0.0,
+      "log_loss_mean": 0.687716536963658,
+      "log_loss_std": 0.0,
+      "ece_mean": 0.05372887757450992,
+      "ece_std": 0.0,
+      "train_seconds_mean": 0.09395889666666335,
+      "train_seconds_std": 0.008383779679570833,
+      "infer_seconds_mean": 0.006919742333442021,
+      "infer_seconds_std": 4.561565292925956e-05
+    },
+    {
+      "model": "mlp",
+      "auroc_mean": 0.6464343210198842,
+      "auroc_std": 0.002369597179069898,
+      "ap_mean": 0.6882624694724274,
+      "ap_std": 0.004270131275839083,
+      "brier_mean": 0.23175698022047678,
+      "brier_std": 0.00014327058062647277,
+      "log_loss_mean": 0.6552959787767286,
+      "log_loss_std": 0.00032559734987800743,
+      "ece_mean": 0.026152535189281807,
+      "ece_std": 0.004843388341016033,
+      "train_seconds_mean": 0.08703643799996523,
+      "train_seconds_std": 0.024557223228190643,
+      "infer_seconds_mean": 0.00012635400010670614,
+      "infer_seconds_std": 2.609936394440683e-05
+    },
+    {
+      "model": "sage",
+      "auroc_mean": 0.6492089470812875,
+      "auroc_std": 0.0014004679057938582,
+      "ap_mean": 0.6825486167521589,
+      "ap_std": 0.0011764227991630683,
+      "brier_mean": 0.2324876288572947,
+      "brier_std": 0.0018758443949705064,
+      "log_loss_mean": 0.6571631967577702,
+      "log_loss_std": 0.004052310573166413,
+      "ece_mean": 0.04040587841561346,
+      "ece_std": 0.028693095537046735,
+      "train_seconds_mean": 1.3242467923332697,
+      "train_seconds_std": 0.10744812470559038,
+      "infer_seconds_mean": 0.018081821000123455,
+      "infer_seconds_std": 0.0022744215205075845
+    },
+    {
+      "model": "attention",
+      "auroc_mean": 0.6488854080552292,
+      "auroc_std": 0.002942402801447141,
+      "ap_mean": 0.6846789779143488,
+      "ap_std": 0.0031169304408103786,
+      "brier_mean": 0.23251097897688547,
+      "brier_std": 0.0015267095951749794,
+      "log_loss_mean": 0.657210104164767,
+      "log_loss_std": 0.003273579376054468,
+      "ece_mean": 0.038616491384578476,
+      "ece_std": 0.020432340325108732,
+      "train_seconds_mean": 2.2468006430000664,
+      "train_seconds_std": 0.08877954348974015,
+      "infer_seconds_mean": 0.03311825133353826,
+      "infer_seconds_std": 0.0032773858414696017
+    },
+    {
+      "model": "sage_masked",
+      "auroc_mean": 0.6491308514543079,
+      "auroc_std": 0.00028685054881111787,
+      "ap_mean": 0.6839189556615506,
+      "ap_std": 0.0022316415358460437,
+      "brier_mean": 0.23106818397839865,
+      "brier_std": 3.612189416430888e-05,
+      "log_loss_mean": 0.6541135029465973,
+      "log_loss_std": 3.528224399508525e-05,
+      "ece_mean": 0.024500359107147564,
+      "ece_std": 0.0048210984283195745,
+      "train_seconds_mean": 1.6175840663333172,
+      "train_seconds_std": 0.19288686683127676,
+      "infer_seconds_mean": 0.016782936999940528,
+      "infer_seconds_std": 0.000521130679504307
+    }
+  ],
+  "paired_sage_minus_xgboost": {
+    "delta_auroc": 0.05105557396381044,
+    "lower_95": 0.03625289338549062,
+    "upper_95": 0.06459185818308809,
+    "block_dates": 3,
+    "test_dates": 11,
+    "valid_draws": 500,
+    "requested_draws": 500
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "data_seed": 2026,
+  "actors": 24,
+  "periods": 16,
+  "items": 8,
+  "contexts": 4,
+  "lookback_days": 28,
+  "warmup_dates": 3,
+  "threads": 1,
+  "epochs": 2,
+  "hidden": 12,
+  "layers": 2,
+  "pretrain_epochs": 1,
+  "models": ["logistic", "xgboost", "lightgbm", "mlp", "sage", "attention", "sage_masked"],
+  "seeds": [11],
+  "ablations": ["sage_no_item", "sage_no_context"],
+  "curve_models": ["logistic", "sage"],
+  "fractions": [0.5, 1.0],
+  "curve_seeds": [11],
+  "bootstrap_block_dates": 2,
+  "bootstrap_draws": 30
+}
